@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Task 4: Multiple Interactions</title>
+    <style>
+      body {
+        transition: background-color 200ms ease;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 3 buttons with IDs: bgBtn, toggleBtn, countBtn.
+    	1 paragraph for hidden text (id="secret").
+      1 paragraph for counter display (id="count").
+ -->
+    <button id="bgBtn">Change BG</button>
+    <button id="toggleBtn">Show/Hide Text</button>
+    <button id="countBtn">Counter</button>
+    <p id="secret">Sneaky Sneaky</p>
+    <p id="counter"></p>
+
+    <script>
+      // select all elements with getElementById.
+      let bgBtn = document.getElementById("bgBtn");
+      let toggleBtn = document.getElementById("toggleBtn");
+      let countBtn = document.getElementById("countBtn");
+      let secret = document.getElementById("secret");
+      let counter = document.getElementById("counter");
+      // 1) Change background color when bgBtn is clicked
+      const colors = ["#fef3c7", "#e0f2fe", "#e9d5ff", "#dcfce7"];
+      let i = 0;
+      bgBtn.addEventListener("click", () => {
+        let bod = document.querySelector("body");
+        bod.style.backgroundColor = colors[i];
+
+        i = (i + 1) % colors.length;
+      });
+
+      // 2) Show/hide text when toggleBtn is clicked
+      toggleBtn.addEventListener("click", () => {
+        if (secret.style.display === "none") {
+          secret.style.display = "block";
+        } else {
+          secret.style.display = "none";
+        }
+      });
+      // 3) Update a counter when countBtn is clicked
+      let count = 0;
+      countBtn.addEventListener("click", ()=>{
+        count +=1;
+        counter.innerHTML = "U clicked: " + count;
+      })
+    </script>
+  </body>
+</html>
